@@ -2,12 +2,12 @@
 
 To import any of these examples:
 * Copy the text below the picture
-* Open your WeakAuras configuration
+* Open your M33kAuras configuration
 * Select "Import" on the "New" screen
 * Paste the text in the box
 * Click "Import" on the resulting tooltip
 
-Feel free to tweak the settings of these auras to see how they change! 
+Feel free to tweak the settings of these auras to see how they change!
 
 ## General Displays
 #### Group Consumables

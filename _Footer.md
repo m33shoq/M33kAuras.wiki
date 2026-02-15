@@ -1,3 +1,3 @@
 <p align="center">
-  WeakAuras Wiki | We ♥ The WeakAuras Community
+  M33kAuras Wiki | We ♥ The M33kAuras Community
 </p>

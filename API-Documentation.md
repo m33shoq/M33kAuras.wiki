@@ -1,25 +1,25 @@
 # API Documentation
 
-This is a documentation of the public-facing API that WeakAuras supports. Functions listed here which do not behave as advertised are worthy of a bug ticket. Since WeakAuras is in fairly rapid development, the API should not be considered frozen. However, we make every reasonable effort to ensure that updates are backwards compatible.
+This is a documentation of the public-facing API that M33kAuras supports. Functions listed here which do not behave as advertised are worthy of a bug ticket. Since M33kAuras is in fairly rapid development, the API should not be considered frozen. However, we make every reasonable effort to ensure that updates are backwards compatible.
 
 ## Commonalities
 
-Every API which WeakAuras publishes will, unless otherwise specified, use its first and second return values to give information about the success or failure of the API call.
+Every API which M33kAuras publishes will, unless otherwise specified, use its first and second return values to give information about the success or failure of the API call.
 
 ```lua
-status, msg = WeakAuras.SomeAPI(...)
+status, msg = M33kAuras.SomeAPI(...)
 ```
 `status` is a simple indication of whether or not the API call succeeded. If it is truthy (either a literal `true`, or some other API-specific value), then the API finished sucessfully. If `status` is `nil`, then the API call failed to execute, and `msg` will be a string value with an explanation of the problem. If `status` is `false`, then the API call successfully executed, but there are one or more warnings, which can be read in `msg`.
 
 ```lua
-assert(WeakAuras.RegisterDisplay()) -- assertation failed! "Addon must be a string value."
+assert(M33kAuras.RegisterDisplay()) -- assertation failed! "Addon must be a string value."
 ```
 
 ## GenerateUniqueID
 
 Generates a unique string of characters. This API is intended for creating a unique identifier for display data.
 ```lua
-data.uid = WeakAuras.GenerateUniqueID()
+data.uid = M33kAuras.GenerateUniqueID()
 ```
 
 ### Parameters
@@ -32,10 +32,10 @@ GenerateUniqueID returns a representation of an 11 digit random number in base-6
 
 ## Import
 
-Prepares aura data to be imported into WeakAuras.
+Prepares aura data to be imported into M33kAuras.
 
 ```lua
-WeakAuras.Import(inData, [target], [callbackFunction])
+M33kAuras.Import(inData, [target], [callbackFunction])
 ```
 
 ### Parameters
@@ -58,4 +58,4 @@ WeakAuras.Import(inData, [target], [callbackFunction])
 
 ### Return Values
 
-`WeakAuras.Import` returns whether or not it successfully processed the payload and opened a tooltip for the user to begin the installation. If the first return value is not `true`, then the second return value will be a string explaining the problem found.
+`M33kAuras.Import` returns whether or not it successfully processed the payload and opened a tooltip for the user to begin the installation. If the first return value is not `true`, then the second return value will be a string explaining the problem found.

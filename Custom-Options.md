@@ -1,6 +1,6 @@
 # Introduction
 
-WeakAuras version 2.10 and later supports custom option panels. This allows authors of complex auras with lots of code to let users modify the behavior of those auras, without having to worry about the user editing code. **Please note that WeakAuras only provides a space for you to build this panel of options, and does not assist you in designing your GUI to look presentable, or be easy to understand for your users.** For assistance in designing a decent UI, see [Tips & Tricks](#tips-and-tricks), or visit our discord server for advice from a human.
+M33kAuras version 2.10 and later supports custom option panels. This allows authors of complex auras with lots of code to let users modify the behavior of those auras, without having to worry about the user editing code. **Please note that M33kAuras only provides a space for you to build this panel of options, and does not assist you in designing your GUI to look presentable, or be easy to understand for your users.** For assistance in designing a decent UI, see [Tips & Tricks](#tips-and-tricks), or visit our discord server for advice from a human.
 
 ## Table of Contents
 
@@ -16,7 +16,7 @@ WeakAuras version 2.10 and later supports custom option panels. This allows auth
 
 ## Author Mode
 
-To begin making your own options, open `WeakAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter `Author Mode`. In `Author Mode`, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to `Enter User Mode`, or `Add Option`. `Enter User Mode` toggles back into `User Mode`, while `Add Option` ... *adds* an option. The first option you add will look something like this in `Author Mode`:
+To begin making your own options, open `M33kAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter `Author Mode`. In `Author Mode`, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to `Enter User Mode`, or `Add Option`. `Enter User Mode` toggles back into `User Mode`, while `Add Option` ... *adds* an option. The first option you add will look something like this in `Author Mode`:
 
 ![babbys_first_option](https://i.imgur.com/KAmVL15.png)
 
@@ -156,11 +156,11 @@ A Dropdown Menu. This option type is more complex than the other basic option ty
 
 ## Option Groups
 
-WeakAuras 2.13 and later supports the formation of Option Groups, which are designed to allow authors to create complex option UIs, with better organization. An option group is, at its core, an option with other options nested inside. The value of the option group in aura_env.config is always a table, and the group type determines how the table is arranged.
+M33kAuras 2.13 and later supports the formation of Option Groups, which are designed to allow authors to create complex option UIs, with better organization. An option group is, at its core, an option with other options nested inside. The value of the option group in aura_env.config is always a table, and the group type determines how the table is arranged.
 
 ![option_group_preview](https://i.imgur.com/OJjwXjk.png)
 
-**NOTE**: WeakAuras supports arbitrary nesting of option groups, and it is ultimately up to you how far you wish to nest things. However, deep nesting of groups does not always make sense from a UI/UX perspective, so some degree of caution is recommended, so that you do not accidentally make a horrifically complicated UI.
+**NOTE**: M33kAuras supports arbitrary nesting of option groups, and it is ultimately up to you how far you wish to nest things. However, deep nesting of groups does not always make sense from a UI/UX perspective, so some degree of caution is recommended, so that you do not accidentally make a horrifically complicated UI.
 
 ### Option Group Fields
 
@@ -200,13 +200,13 @@ It will look like this:
 
 ## aura_env.config
 
-In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which WeakAuras provides to you. For each option you built in `Author Mode` (except Description and Space elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
+In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which M33kAuras provides to you. For each option you built in `Author Mode` (except Description and Space elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
 
 ![optionKey_preview](https://i.imgur.com/83fgJFW.png)
 
 Then you could check if the user wanted to "Show All Debuffs" by checking the value of `aura_env.config["showAllDebuffs"]`.
 
-WeakAuras guarantees that any change in `aura_env.config` will be visible to the custom init action. Custom code that runs after init (so, all of it) is not granted the same guarantee for performance reasons, though in practice you will never encounter a scenario where `aura_env.config` is not the same in a later script, unless you write something to the table or replace it.
+M33kAuras guarantees that any change in `aura_env.config` will be visible to the custom init action. Custom code that runs after init (so, all of it) is not granted the same guarantee for performance reasons, though in practice you will never encounter a scenario where `aura_env.config` is not the same in a later script, unless you write something to the table or replace it.
 
 ----
 
@@ -216,4 +216,4 @@ Here guidelines for creating intuitive and easy to read custom option panels:
 
 - Name your options well. If you have a toggle option named `Show All Debuffs`, then users will expect that this will somehow translate to the aura showing *all* debuffs. Try not to be vague, and pay special attention to any time that you change the behavior of an option in your code. Make sure that the Display Name, tooltips, and any description texts are updated to reflect this change in behavior!
 - Make some room. Don't be afraid to add description texts which don't have any text in them, to make spacers. This can turn a crowded UI into a comfortable UI. Don't just do this blindly, however. Ask friends for feedback on if your design seems crowded.
-- Keep it simple. This might seem counterintuitive, given how complex much of `WeakAurasOptions` can be, and how this feature gets such prime real estate (as it's in its own special tab), but it's really true. The fewer options you can get away with, while still providing the full functionality you need, the better.
+- Keep it simple. This might seem counterintuitive, given how complex much of `M33kAurasOptions` can be, and how this feature gets such prime real estate (as it's in its own special tab), but it's really true. The fewer options you can get away with, while still providing the full functionality you need, the better.

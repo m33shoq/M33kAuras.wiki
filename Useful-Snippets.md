@@ -6,8 +6,8 @@
 * [Easy iteration through group members](#easy-iteration-through-group-members)
 * [Get a spell's cost](#get-a-spells-cost)
 * [Range checking](#range-checking)
-* [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
-* [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
+* [Get M33kAuras to help you track CDs](#get-M33kAuras-to-help-you-track-cds)
+* [Acquiring the region of a M33kAuras clone](#acquiring-the-region-of-a-M33kAuras-clone)
 * [GCD Lookup](#gcd-lookup)
 * [Change the colour of the CD "sweep"](#user-content-change-the-colour-of-the-cd-sweep)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
@@ -78,31 +78,31 @@ aura_env.GetCost(spellID [, powerType])
 
 ## Range checking
 
-WeakAuras has a default trigger `status - Range Check` that allows for range checks to specified units.
+M33kAuras has a default trigger `status - Range Check` that allows for range checks to specified units.
 
 For auras based on proximity with group or nameplates you can use the global `Range Check` condition.
 
-If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
+If you do need to do some range checking in custom functions then you can also use the M33kAuras functions to simplify things:
 
 ```LUA
-WeakAuras.IsSpellInRange(spellId | spellName, unit)
+M33kAuras.IsSpellInRange(spellId | spellName, unit)
 ```
 
 This is very similar to the regular Blizzard function but allows the use of spellIDs or spell names. Returns a single value of nil, 0, or 1 for invalid target, out of range, in range respectively.
 
 ```LUA
-WeakAuras.GetRange(unit)
+M33kAuras.GetRange(unit)
 ```
 
 Since there's no way to get precise range info this is as close as it gets. Returns two number values for min and max possible distance from the given unit.
 
 ```LUA
-WeakAuras.CheckRange(unit, range, operator)
+M33kAuras.CheckRange(unit, range, operator)
 ```
 
 Allows to check if in or out of a given distance from the target. Give a unit, range number and either ">=" or "<=". Returns boolean.
 
-### General info on range checking without using WeakAuras-specific functions
+### General info on range checking without using M33kAuras-specific functions
 
 With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
 A simple spell range check would look like:
@@ -133,7 +133,7 @@ function()
     for i = 1, 40 do
       local unit = "nameplate"..i
       if UnitCanAttack("player", unit)
-      and WeakAuras.CheckRange(unit, 8, "<=")
+      and M33kAuras.CheckRange(unit, 8, "<=")
       then
         count = count + 1
       end
@@ -151,10 +151,10 @@ Honourable mentions for range checking go to:
   • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
 
 
-## Get WeakAuras to help you track CDs
+## Get M33kAuras to help you track CDs
 
 ```LUA
-WeakAuras.WatchSpellCooldown(id)
+M33kAuras.WatchSpellCooldown(id)
 -- Once initialised, will fire "events" for the spell on:
 SPELL_COOLDOWN_READY:id -- Used for the cooldown ready trigger
 SPELL_COOLDOWN_CHANGED:id -- Used for the cooldown progress (spell) trigger
@@ -162,17 +162,17 @@ SPELL_COOLDOWN_CHANGED:id -- Used for the cooldown progress (spell) trigger
 
 These events all carry the spellID of the CD that's changing as their first arg.
 
-## Acquiring the region of a WeakAuras clone
+## Acquiring the region of a M33kAuras clone
 
 *NOTE* - `aura_env.region` now returns the correct region for clones as well as normal Auras. this makes the following much less frequently needed.
 
 Especially useful for TSU auras.
 
 ```LUA
-WeakAuras.GetRegion(auraID, cloneID)
+M33kAuras.GetRegion(auraID, cloneID)
 ```
 
-If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)`
+If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `M33kAuras.GetRegion(aura_env.id, aura_env.cloneId)`
 
 ## GCD Lookup
 
@@ -192,11 +192,11 @@ end
 ```
 
 
-This can also be done with the assistance of a couple of WeakAuras functions. Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
+This can also be done with the assistance of a couple of M33kAuras functions. Putting `M33kAuras.WatchGCD()` in an Aura's "On Init" gives access to:
 
 ```LUA
 local start, duration = GetSpellCooldown(spellId)
-if duration > 0 and duration ~= WeakAuras.gcdDuration() then
+if duration > 0 and duration ~= M33kAuras.gcdDuration() then
     --We ARE on CD
 else
     --We ARE NOT on CD
@@ -208,7 +208,7 @@ end
 Paste the following into `Actions - On Init - Custom` and adjust the 4 values in brackets for the required colour and opacity - (red, green, blue, alpha)
 
 ```LUA
-aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
+aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\M33kAuras\Media\Textures\Square_White]])
 aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
 
@@ -241,9 +241,9 @@ This will give you a table of Boss unit IDs accessible via their NPC ID througho
 If you ever need to get dynamic info from a trigger and `aura_env.states` isn't an option:
 
 ```LUA
-local states = WeakAuras.GetTriggerStateForTrigger(AuraId, triggernum)
+local states = M33kAuras.GetTriggerStateForTrigger(AuraId, triggernum)
 ```
-This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key. 
+This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key.
 
 ## Useful reference info on the Global table
 

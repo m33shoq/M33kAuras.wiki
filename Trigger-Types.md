@@ -8,7 +8,7 @@ Trigger types are considered separate entities from Display types, so any trigge
 
 ## Aura
 
-Auras are the most commonly used triggers in WeakAuras. Auras are also known as Buffs or Debuffs.
+Auras are the most commonly used triggers in M33kAuras. Auras are also known as Buffs or Debuffs.
 
 Auras provide **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info**. However, if the Inverse option is checked, an Aura trigger will not provide any of this information. Additionally, if "Smart Group" is chosen for the Unit option, the trigger will provide **Duration Info** and **Stack Info** but not an icon or name.
 
@@ -54,7 +54,7 @@ Action Usable triggers provide **Duration Info**, **Icon Info**, and **Name Info
 ### Power
 
 The Power trigger tracks the Power of a unit (not necessarily the player). There are many types of Power: Mana, Rage, Focus, Energy, Happiness, or Runic Power, Stagger, Combo points, Holy Power, etc.
-"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one. 
+"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one.
 
 Power triggers provide **Duration Info**, but not icon, name, or stack info.
 
@@ -170,7 +170,7 @@ Chat Message triggers provide **Duration Info** if they are used with Hide set t
 
 ### Combat Log
 
-The Combat Log trigger is easily the most complex pre-defined trigger. It watches the Combat Log and tries to match combat log events. Combat Log triggers can have so many different arguments and meanings that a full description of the Combat Log trigger will not be attempted. Instead, see [WarcraftWiki's overview on combat log messages](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) for more information - although some fields cannot be checked in WeakAuras, most can. Additionally, consider using the `/combatlog` command in WoW to log your combat experiences to **<WoW Directory>/Logs/WoWCombatLog.txt** in order to find the specific arguments of a combat log message that you want to tell WeakAuras to detect.
+The Combat Log trigger is easily the most complex pre-defined trigger. It watches the Combat Log and tries to match combat log events. Combat Log triggers can have so many different arguments and meanings that a full description of the Combat Log trigger will not be attempted. Instead, see [WarcraftWiki's overview on combat log messages](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) for more information - although some fields cannot be checked in M33kAuras, most can. Additionally, consider using the `/combatlog` command in WoW to log your combat experiences to **<WoW Directory>/Logs/WoWCombatLog.txt** in order to find the specific arguments of a combat log message that you want to tell M33kAuras to detect.
 
 ### Cooldown Ready (Item)
 
@@ -204,4 +204,4 @@ Custom triggers are an advanced feature that is only intended for users who know
 
 Each display requires at least one trigger, but it is possible to use multiple triggers for a single display. When there are multiple triggers, there are three ways to determine which of the triggers must be active in order for the display to show. See the [[Display Activation and Deactivation]] page for more details.
 
-To use multiple triggers with your display, click the "Add Trigger" button at the top of the Trigger tab. This will add another trigger to your display. WeakAuras supports up to 10 triggers per display. You can choose which trigger you want to configure using the dropdown list next to the "Add Trigger" button. Triggers other than the Main Trigger can be deleted by pressing the large "Delete Trigger" button.
+To use multiple triggers with your display, click the "Add Trigger" button at the top of the Trigger tab. This will add another trigger to your display. M33kAuras supports up to 10 triggers per display. You can choose which trigger you want to configure using the dropdown list next to the "Add Trigger" button. Triggers other than the Main Trigger can be deleted by pressing the large "Delete Trigger" button.

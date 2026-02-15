@@ -1,1 +1,1 @@
-Page moved; please see [[aura_env]] and [[Useful variables and functions within WeakAuras]].
+Page moved; please see [[aura_env]] and [[Useful variables and functions within M33kAuras]].

@@ -17,7 +17,7 @@ The Any option will show the display if one or more of the triggers is in an act
 The All option will show the display only if EVERY trigger on the display is in an active state. As soon as a single trigger deactivates, the display is hidden until they are all active again.
 
 ### Custom
-The Custom option allows the author to provide a Lua function that will be executed to determine whether or not the display should be shown. The Lua function is called every time a trigger activates or deactivates. WeakAuras will pass an array of boolean values to the function, representing the current state of the triggers and the function should return `true` if the display should be shown and `false` if the display should be hidden.
+The Custom option allows the author to provide a Lua function that will be executed to determine whether or not the display should be shown. The Lua function is called every time a trigger activates or deactivates. M33kAuras will pass an array of boolean values to the function, representing the current state of the triggers and the function should return `true` if the display should be shown and `false` if the display should be hidden.
 
 Custom trigger logic function arguments:
 * **arg1 - values**: An array containing the same number of booleans as there are triggers in the Aura. `values[1]` would correspond to Trigger 1, `values[2]` to Trigger 2, and so on.

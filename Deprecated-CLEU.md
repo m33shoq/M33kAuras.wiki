@@ -16,13 +16,13 @@ This means **your Auras with this warning have stopped working**.
 
 If you didn't create the Aura yourself then first check if an update for this Aura exists on wago.io (check the URL field in Information tab) or wherever you found it (Class Discord, Twitch, creator's website, etc.)
 
-If you don't find an update, and aren't confident about fixing it yourself, feel free to ask help on WeakAuras Discord.
+If you don't find an update, and aren't confident about fixing it yourself, feel free to ask help on M33kAuras Discord.
 It's important you provide a link or an export for the problematic Aura.
 
 ### Fix custom trigger event
 
 The goal is to update the "Event(s)" box of the broken trigger, adding filters to any mention of `COMBAT_LOG_EVENT_UNFILTERED` or `CLEU` (they are interchangable in there).
-For filtering by subEvents in WeakAuras you want to append them to the main event with a `:`, and you can chain as many of them as you want:
+For filtering by subEvents in M33kAuras you want to append them to the main event with a `:`, and you can chain as many of them as you want:
 ```
 -- these are EXAMPLES of how to do it
 CLEU:UNIT_DIED

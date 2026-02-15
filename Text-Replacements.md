@@ -1,4 +1,4 @@
-WeakAuras text fields support a certain level of dynamic replacement. These patterns are similar to the patterns you might have seen if you have any experience with string manipulation in Lua; they are always a `%` to signal that this text should be replaced, followed by a string of one or more characters, to signal what value should replace the pattern.
+M33kAuras text fields support a certain level of dynamic replacement. These patterns are similar to the patterns you might have seen if you have any experience with string manipulation in Lua; they are always a `%` to signal that this text should be replaced, followed by a string of one or more characters, to signal what value should replace the pattern.
 ***
 
 ##### The following replacement patterns are supported natively:
@@ -13,7 +13,7 @@ WeakAuras text fields support a certain level of dynamic replacement. These patt
 function(expirationTime, rawDuration, progress, formattedDuration, name, icon, stacks)
   -- some code
   -- The first two values passed in are the raw values set by the duration info from the trigger(s), and have not been formatted.
-  -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively. 
+  -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively.
   -- Note that they have already been formatted, so trying to manipulate progress (say, by adding 5 to it) may not have the result you expect.
   return "some", "strings", "in", "a", "list", "like", "this"
 end
@@ -42,14 +42,14 @@ These values can also be accessed via the custom text function using the `aura_e
 ```LUA
 function()
     if aura_env.states and aura_env.states[2] then
-    --Just the normal nil checking required, 
+    --Just the normal nil checking required,
     -- as you would always need to when digging into a table's children
         return aura_env.states[2].stacks
     end
 end
 ```
 
-Custom text functions set to update on "Trigger Update" will fire when any trigger's values change. 
+Custom text functions set to update on "Trigger Update" will fire when any trigger's values change.
 
 ***
 
@@ -59,7 +59,7 @@ Some triggers will supply additional information which is available to be used a
 ```lua
 function()
     if aura_env.state and aura_env.state.percenthealth then
-        -- when WeakAuras sees %thing in a text field, it will attempt to replace that with whatever is in aura_env.state.thing
+        -- when M33kAuras sees %thing in a text field, it will attempt to replace that with whatever is in aura_env.state.thing
         -- so we can simply grab that value and format it in this function
         -- however, aura_env.state, or aura_env.state.thing may not exist when this function runs, so it's is best to check for nils
         return Round(aura_env.state.percenthealth) --anything returned will be cast into a string, so returning a number is fine.
