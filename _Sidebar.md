@@ -29,7 +29,3 @@
 * [Custom Animation Functions](https://github.com/m33shoq/M33kAuras/wiki/Custom-Animation-Functions)
 * [Custom Actions](https://github.com/m33shoq/M33kAuras/wiki/Custom-Actions)
 * [Trigger State Updater (TSU)](https://github.com/m33shoq/M33kAuras/wiki/Trigger-State-Updater-(TSU))
-
-## Related
-
-* [Live Help (Discord server)](https://discord.gg/M33kAuras)
