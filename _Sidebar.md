@@ -2,6 +2,8 @@
 
 ## Main Pages
 
+* [About M33kAuras](About-M33kAuras)
+
 * [Home](https://github.com/m33shoq/M33kAuras/wiki)
 * [API Documentation](https://github.com/m33shoq/M33kAuras/wiki/API-Documentation)
 * [Getting Involved](https://github.com/m33shoq/M33kAuras/blob/master/CONTRIBUTING.md)
