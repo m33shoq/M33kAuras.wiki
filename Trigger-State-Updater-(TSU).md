@@ -65,7 +65,7 @@ When creating your `state` subTable in `allstates` the following settings can be
 
 #### Progress information
 
-can be set by either setting `progressType` to `"static"` or `"timed"`:
+can be set using `"static"`, `"timed"`, or `"durationObject"`:
 * `progressType = "timed"`
   * `expirationTime = number`: relative to `GetTime()`
   * `duration = number`: total duration of the bar in seconds
@@ -73,6 +73,13 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "static"`
   * `value = number`
   * `total = number`
+* `progressType = "durationObject"`
+  * `durationObject = DurationObject`: the [duration object](https://warcraft.wiki.gg/wiki/ScriptObject_DurationObject) containing the progress information. Supported by Text, Icon, and Progress Bar, including when the timing is secret.
+  * Duration objects can be obtained from APIs such as [C_Spell.GetSpellCooldownDuration](https://warcraft.wiki.gg/wiki/API_C_Spell.GetSpellCooldownDuration), [C_Spell.GetSpellChargeDuration](https://warcraft.wiki.gg/wiki/API_C_Spell.GetSpellChargeDuration), [UnitCastingDuration](https://warcraft.wiki.gg/wiki/API_UnitCastingDuration), [UnitChannelDuration](https://warcraft.wiki.gg/wiki/API_UnitChannelDuration), and [GetTotemDuration](https://warcraft.wiki.gg/wiki/API_GetTotemDuration), or created with [C_DurationUtil.CreateDuration](https://warcraft.wiki.gg/wiki/API_C_DurationUtil.CreateDuration).
+  * Minimum and maximum progress cannot be adjusted. Progress covers zero to the object's total duration.
+  * `autoHide` does not automatically hide this progress type when the duration object finishes. Remove the state when the tracked effect ends.
+
+`"timed"` progress requires non-secret `duration` and `expirationTime` values.
 
 Other "progress" related fields:
 * `autoHide = boolean|number`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be set to an timepoint at which the aura should automatically hide.
@@ -88,14 +95,20 @@ can be added to TSU bars.
     * `min = number`
     * `max = number`
     OR
-    * `direction` = `string`
-    * `width = `number`
-    * `offset = `number`
+    * `direction = string`
+    * `width = number`
+    * `offset = number`
+  * Optional fields:
+    * `durationObject = DurationObject`: use a duration object for the overlay's progress.
+    * `durationObjectUseRemaining = boolean`: set to `true` to show remaining time instead of elapsed time.
+    * `normalized = boolean`: set to `true` to use a range of 0 to 1 for `min` and `max`, independently of the main bar's total/duration.
 
-`min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar.
+`min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration, or between 0 and 1 when `normalized` is true. They define the left and right point of the overlay on the bar.
 
 `direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.
+
+Progress bars support secret overlay values. Overlays are always clipped to the bar, and negative `offset` values are ignored.
 
 _See the example below for how these would be used in an actual trigger_
 
@@ -130,6 +143,8 @@ The only other thing to mention in the `state` settings is that you can add your
 * `customField = value`
 
 ## Example Trigger Function
+
+> **OUT OF DATE:** The combat-log example below does not work in current M33kAuras. It is retained as a historical TSU example.
 
 This simple example aims to make a cast bar for any group members that cast a specific spell.
 It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED:SPELL_CAST_START` for the trigger settings and the following in the trigger:
@@ -320,6 +335,10 @@ We're also providing an `events` variable, an array containing any game events o
 This is, of course, a very simple example but you have access to all the State table's values along with the whole API so the possibilities are almost endless.
 
 I think it is worth mentioning however, that everything that can be done with Custom Tests can be done in the trigger and carried through to Conditions via a simple Custom Condition. If we take the "Player moving" example above, you could add the necessary events to your trigger, use them to iterate existing states and update a simple variable like `state.moving = true` which could then be defined for use in Conditions. The method used can come down to just what you find easiest or most intuitive.
+
+### Boolean color and alpha
+
+Custom variables with `type = "bool"` can be selected for supported **(Boolean)** color and alpha properties, including when the variable is secret. Choose an outer condition that can match, such as **Always**, then select the boolean variable and configure the color or alpha to apply.
 
 ### Custom Variables Conclusion :
 

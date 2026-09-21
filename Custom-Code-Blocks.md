@@ -20,6 +20,22 @@ If the Aura you're making produces clones then this code block runs before they 
 
 * [`aura_env`](https://github.com/m33shoq/M33kAuras/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
+## On Load
+
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block.
+  * No return expected.
+
+On Load runs when the Aura is loaded, before On Show. The Aura does not need to be visible. Use it to start timers or register events needed while the Aura is loaded. It can run again when the Aura is reloaded or its environment is rebuilt.
+
+## On Unload
+
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block.
+  * No return expected.
+
+On Unload runs when the Aura is unloaded, after On Hide for any visible displays. Use it to cancel timers and unregister events started in On Load, including when the Aura never became visible. It also runs when an active environment is replaced, for example while renaming or rebuilding the Aura. On Load and On Unload run for the Aura, not separately for each clone.
+
 ## On Show
 
 * This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
@@ -193,6 +209,8 @@ function(event, unit)
 end
 ```
 
+> **OUT OF DATE:** The following combat-log example is retained for reference; current M33kAuras does not register CLEU events.
+
 Using Custom - Event - [CLEU](https://wow.gamepedia.com/COMBAT_LOG_EVENT)
 ```LUA
 function(event, timestamp, subEvent, hideCaster, sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, ...)
@@ -339,14 +357,18 @@ The way the Conditions tab processes this Info is as a `number` so it will cause
 
 ##### Returned values
 
-* For non-moving overlays `return left_value, right_value`.
-  * The values are numbers and relative to the `duration` of "timed" Duration Info, or the `total` of a "static" Duration Info.
-  * you define both points of the Overlay.
-* For moving overlays `return direction, width`.
-  * `direction` - `string`, Either `"forward"` or `"backward"`, setting whether the Overlay should lead or trail the progressing edge of the Aura.
-  * `width` - `number`, relative to the `duration` or `total` defined in the Duration Info, setting the size of the Overlay.
+* For non-moving overlays `return left_value, right_value, durationObject, durationObjectUseRemaining, normalized`.
+  * The first two values define the Overlay's bounds relative to the `duration` of "timed" progress, or the `total` of "static" progress.
+  * `normalized` - Optional `boolean`. Set to `true` to use bounds from 0 to 1 instead. For example, `return 0, 0.2, nil, nil, true` covers the first fifth of the bar.
+* For moving overlays `return direction, width, offset, durationObject, durationObjectUseRemaining`.
+  * `direction` - `string`, either `"forward"` or `"backward"`, setting whether the Overlay should lead or trail the progressing edge of the Aura.
+  * `width` - `number`, relative to the `duration` or `total`, setting the size of the Overlay.
+  * `offset` - Optional `number`. Moves the Overlay away from the progressing edge. Negative values are ignored on bars.
+* In both forms:
+  * `durationObject` - Optional duration object for the Overlay's progress.
+  * `durationObjectUseRemaining` - Optional `boolean`. Set to `true` to show remaining time instead of elapsed time.
 
-The Colours and Clipping Behaviours of each Overlay can be set in the Display tab.
+Progress bars support secret overlay values. Overlay colours can be set in the Display tab; bar overlays are always clipped. TSU triggers use the corresponding fields in [additionalProgress](Trigger-State-Updater-%28TSU%29#overlays).
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/m33shoq/M33kAuras/wiki/Dynamic-Information#custom-overlays).

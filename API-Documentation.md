@@ -4,6 +4,8 @@ This is a documentation of the public-facing API that M33kAuras supports. Functi
 
 ## Commonalities
 
+> **OUT OF DATE:** The blanket return-value convention below does not apply to every current API. Check the individual implementation or current function documentation.
+
 Every API which M33kAuras publishes will, unless otherwise specified, use its first and second return values to give information about the success or failure of the API call.
 
 ```lua
@@ -32,6 +34,8 @@ GenerateUniqueID returns a representation of an 11 digit random number in base-6
 
 ## Import
 
+> **OUT OF DATE:** This section predates the current import implementation. In particular, it does not reliably return an immediate success boolean, and its completion callback receives `(success, id)`.
+
 Prepares aura data to be imported into M33kAuras.
 
 ```lua
@@ -59,3 +63,29 @@ M33kAuras.Import(inData, [target], [callbackFunction])
 ### Return Values
 
 `M33kAuras.Import` returns whether or not it successfully processed the payload and opened a tooltip for the user to begin the installation. If the first return value is not `true`, then the second return value will be a string explaining the problem found.
+
+## OpenOptionsForAura
+
+Opens options, selects an Aura and scrolls its entry into view.
+
+```lua
+success, reason = M33kAuras.OpenOptionsForAura(id)
+```
+
+### Parameters
+
+- `id`
+  - The exact saved name of the Aura, not its UID.
+
+### Return Values
+
+Returns whether the Aura could be opened. If it could not, the second return value gives the reason:
+
+- `not-ready`: addon initialization is not finished.
+- `aura-not-found`: invalid argument or no Aura with that name.
+- `in-combat`: options cannot be opened during combat lockdown.
+- `database-repair-required`: the saved database requires repair.
+- `options-busy`: an import or another options operation is in progress.
+- `options-load-failed`: the options addon could not be loaded.
+
+The function loads the options addon if needed. Failed requests are not queued for later.
