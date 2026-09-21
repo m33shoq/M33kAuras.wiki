@@ -1,3 +1,5 @@
+> **OUT OF DATE:** This page contains older WeakAuras guidance and has not been updated for current M33kAuras.
+
 Welcome to the M33kAuras wiki.
 
 M33kAuras is a framework that is intended to give you the power to display all sorts of information on your screen in useful and aesthetically pleasing ways. The basic building block of M33kAuras is commonly called an "Aura", not to be confused with the generic term for buffs and debuffs in the game. You have many options regarding what events will trigger your Auras, what your Auras will look like, and what information they will show you. The purpose of this documentation is to explain these options to you, so that you can use the framework to its fullest extent.

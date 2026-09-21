@@ -1,3 +1,5 @@
+> **OUT OF DATE:** This page contains older WeakAuras guidance and has not been updated for current M33kAuras.
+
 ## Trigger Types
 
 There are 4 categories of triggers: Auras, Statuses, Events, and Custom triggers. The first three will be explained here; for the fourth, see [[Custom Triggers]].

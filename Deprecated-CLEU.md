@@ -1,3 +1,5 @@
+> **OUT OF DATE:** This page contains older WeakAuras guidance and has not been updated for current M33kAuras.
+
 # Support for unfiltered COMBAT_LOG_EVENT_UNFILTERED is deprecated
 
 ![image](https://github.com/user-attachments/assets/4f43c476-8e0c-428a-93ee-035bf9a5a247)

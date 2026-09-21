@@ -1,3 +1,5 @@
+> **OUT OF DATE:** This page contains older WeakAuras guidance and has not been updated for current M33kAuras.
+
 # Setting up the environment
 
 ## Clone the Repository

@@ -1,3 +1,5 @@
+> **OUT OF DATE:** This page contains older WeakAuras guidance and has not been updated for current M33kAuras.
+
 ## Triggers and Untriggers
 
 Some status triggers (and most custom triggers) in M33kAuras have a Hide option which allows you to choose between "Automatic" and "Custom". When "Automatic" is selected, the trigger will simply "turn off" whenever the specified options are not true. However, when "Custom" is selected, you will be able to specify a second set of options for the trigger, which will determine when the display should be hidden. This is referred to as an "untrigger". Unfortunately, untriggers do not work how you might expect, so this page will briefly explain how they *do* work.
